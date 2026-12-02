@@ -1,0 +1,2 @@
+{"id": "demo-0006", "image": "/mnt/agents/output/visground_code/demo/images/demo_6.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "yes", "present_entities": ["beaker", "scale"]}
+{"id": "demo-0007", "image": "/mnt/agents/output/visground_code/demo/images/demo_7.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "no", "present_entities": ["beaker", "scale", "cat"]}

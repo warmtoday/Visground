@@ -1,0 +1,6 @@
+# 评估配置
+model_path: outputs/visground_7b
+eval_jsonl: data/eval_set.jsonl        # {id, image, question, answer}
+report_json: outputs/eval_report.json
+human_audit_samples: 200               # 人工抽检条数
+mllm_judge: "Qwen/Qwen2.5-VL-32B-Instruct-AWQ"   # MLLM-as-judge

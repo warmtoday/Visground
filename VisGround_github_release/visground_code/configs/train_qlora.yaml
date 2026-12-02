@@ -1,0 +1,26 @@
+# QLoRA 学生训练配置（阶段 2）
+model_name: "Qwen/Qwen2.5-VL-7B-Instruct"   # 可换成 3B: Qwen/Qwen2.5-VL-3B-Instruct
+train_jsonl: data/train_set.jsonl
+output_dir: outputs/visground_7b
+
+# QLoRA
+quantization: nf4
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+freeze_vision_encoder: true
+
+# 三重损失权重
+lambda_cot: 1.0        # CoT 蒸馏损失
+lambda_ground: 0.5     # 视觉证据一致性损失（消融取值: 0 / 0.25 / 0.5 / 1.0）
+
+# 优化
+lr: 1.0e-4
+epochs: 2
+per_device_train_batch_size: 8
+grad_accum: 8          # 有效批大小 64
+lr_scheduler: cosine
+warmup_ratio: 0.03
+bf16: true
+seed: 42               # 主实验跑 3 个种子: 42/43/44
+max_len: 2048

@@ -1,0 +1,6 @@
+{"id": "demo-0000", "image": "/mnt/agents/output/visground_code/demo/images/demo_0.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "yes", "present_entities": ["beaker", "scale"]}
+{"id": "demo-0001", "image": "/mnt/agents/output/visground_code/demo/images/demo_1.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "no", "present_entities": ["beaker", "scale"]}
+{"id": "demo-0002", "image": "/mnt/agents/output/visground_code/demo/images/demo_2.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "yes", "present_entities": ["beaker", "scale"]}
+{"id": "demo-0003", "image": "/mnt/agents/output/visground_code/demo/images/demo_3.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "no", "present_entities": ["beaker", "scale", "cat"]}
+{"id": "demo-0004", "image": "/mnt/agents/output/visground_code/demo/images/demo_4.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "yes", "present_entities": ["beaker", "scale"]}
+{"id": "demo-0005", "image": "/mnt/agents/output/visground_code/demo/images/demo_5.png", "question": "Is the reading on the right instrument above the middle mark?", "gold_answer": "no", "present_entities": ["beaker", "scale"]}

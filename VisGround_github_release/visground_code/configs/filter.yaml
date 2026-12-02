@@ -1,0 +1,12 @@
+# 证据过滤 + 困难样本选择配置（阶段 1b/1c）
+detector_model: "google/owlv2-base-patch16-ensemble"  # 零样本检测器（transformers 原生）
+input_jsonl: data/raw_rationales.jsonl
+filtered_jsonl: data/filtered_rationales.jsonl
+tau: 0.8                # 单步证据得分阈值：检测到的实体数/引用实体数 >= tau 才算该步通过
+rho: 0.9                # 整链通过率阈值：通过步数/总步数 >= rho 才保留整条样本
+detector_score_thresh: 0.15   # 检测器内部置信度阈值
+
+# 困难样本选择
+student_model: "Qwen/Qwen2.5-VL-3B-Instruct"
+hard_select_top_k: 8000
+train_set_jsonl: data/train_set.jsonl

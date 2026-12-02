@@ -1,0 +1,15 @@
+# 教师生成配置（阶段 1a）
+# Qwen3.8-27B（2026-08-14 发布，Apache 2.0）：稠密 27B 原生视觉-语言模型，
+# 262K 上下文，视觉 grounding 为官方强项；架构 qwen3_5（混合注意力，KV 缓存极小）
+# 默认用社区 AWQ INT4 版（语言侧 W4A16，视觉塔保留 BF16），约 18GB 显存，单张 RTX 5090 即可
+teacher_model: "ulkaa/Qwen3.8-27B-AWQ-INT4"
+# 备选 1（同档 AWQ，含 MTP 推测解码头）：cyankiwi/Qwen3.8-27B-AWQ-INT4（约 21GB）
+# 备选 2（官方 bf16 原版，约 56GB，需双卡）：Qwen/Qwen3.8-27B + tensor_parallel_size: 2
+backend: vllm                  # vllm | transformers
+input_jsonl: data/benchmark_train.jsonl   # 输入：{id, image, question, answer}
+output_jsonl: data/raw_rationales.jsonl
+max_samples: 25000
+temperature: 0.3
+max_new_tokens: 2048
+tensor_parallel_size: 1        # AWQ 版单卡即可；bf16 官方版则设为 2
+batch_size: 64

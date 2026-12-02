@@ -1,0 +1,17 @@
+# VisGround 完整依赖（Linux / Ubuntu 22.04+ / 2x RTX 5090）
+# 注意：torch 由 setup_linux.sh 单独安装 cu128 版本，此处不再重复
+# Qwen3.8-27B 教师模型为新架构（model_type=qwen3_5，2026-08 发布）：
+# 需要 transformers>=5.8 与较新版 vllm；若加载时报"无法识别架构"，直接 pip install -U 到最新
+transformers>=5.8
+accelerate>=1.0
+peft>=0.13
+bitsandbytes>=0.45
+datasets>=2.20
+trl>=0.15
+vllm>=0.19.0
+tqdm
+pyyaml
+numpy
+pillow
+scipy
+scikit-learn
